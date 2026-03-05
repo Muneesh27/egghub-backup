@@ -1,0 +1,128 @@
+<?php
+include "DBConnection.php";
+if(isset($_SESSION['username'])){
+?>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Egghub Admin</title>
+    <meta name="description" content="Egghub Admin">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/x-icon" href="/assets/images/logo/iconlogo.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/normalize.css@8.0.0/normalize.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lykmapipo/themify-icons@0.1.2/css/themify-icons.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pixeden-stroke-7-icon@1.2.3/pe-icon-7-stroke/dist/pe-icon-7-stroke.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/3.2.0/css/flag-icon.min.css">
+    <link rel="stylesheet" href="assets/css/cs-skin-elastic.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/design.css">
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,600,700,800' rel='stylesheet' type='text/css'>
+    <link href="https://netdna.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.js"></script>
+    <script src="https://netdna.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.js"></script>
+    <link href="assets/summernote-0.8.12-dist/dist/summernote.css" rel="stylesheet">
+    <script src="assets/summernote-0.8.12-dist/dist/summernote.js"></script>
+    
+</head>
+<style>
+
+.input_field input[type="text"]{
+    /* border: none; */
+    border: 1px solid #e78524;
+    border-radius: 6px;
+}
+.input_field textarea{
+    border: 1px solid #e78524;
+    margin-left: 25px;
+    border-radius: 6px;
+}
+.input_field{
+    margin: 20px;
+    width: 50%;
+    display: inline-flex;
+}
+</style>
+<body>
+    <?php
+    if(isset($_POST['submit'])){
+        
+        $sql_stmt = "update page set page_content='".addslashes($_POST['page_content'])."' where page='".$_GET['page']."'"; 
+        $result = mysqli_query($db,$sql_stmt);
+        if($result){
+            echo "<script type='text/javascript'>alert('submitted successfully!');</script>";
+        }
+        else{
+            echo "<script type='text/javascript'>alert('Problem in storing data')</script>";
+        }
+    }
+    ?>
+    <?php
+        include "aside.php";
+    ?>
+    <div id="right-panel" class="right-panel">
+        <?php
+            include "header.php";
+        ?>
+        <div class="content">
+            <div class="animated fadeIn">
+                <div class="card">
+                    <div class="card-header">
+                        <strong class="card-title">Edit</strong>
+                    </div>
+                    <?php
+                                    
+                        $sqlselect = "SELECT * FROM page where page='".$_GET['page']."'";
+                        $retval = mysqli_query( $db, $sqlselect );
+                        $row=mysqli_fetch_array($retval);
+                        
+                    ?>
+                    <div class="card-body">
+                    <div class="contents">
+                            
+                            <label>Content</label>
+                            <textarea class="summernote" rows="10" cols="90" name="page_content" form="contentform">
+                                <?php
+                                    echo $row[5];
+                                ?>
+                            </textarea><br/><br/>
+                        </div>
+                        <form method="post" action="" id="contentform" enctype="multipart/form-data">
+                            <p id="submission"><input class="submit" type="submit" value="Update" name="submit"></p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="clearfix"></div>
+        <?php
+            include "footer.php";
+        ?>
+    </div>
+    <script>
+    $(document).ready(function() {
+      $('.summernote').summernote({
+            fontNames: ['unitot','unitot-bold','unitot-bold-ita','unitot-light','unitot-light-ita','unitot-medi','unitot-medi-ita','unitot-ita','georgia-ita','georgia-reg'],
+            fontNamesIgnoreCheck: ['unitot','unitot-bold','unitot-bold-ita','unitot-light','unitot-light-ita','unitot-medi','unitot-medi-ita','unitot-ita','georgia-ita','georgia-reg']
+        });
+    });
+    
+  </script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery@2.2.4/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.14.4/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/js/bootstrap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-match-height@0.7.2/dist/jquery.matchHeight.min.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/upload.js"></script>
+</body>
+</html>
+<?php
+}
+else{
+    header("location:index.php");
+}
+?>
